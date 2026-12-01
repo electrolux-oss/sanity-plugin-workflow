@@ -1,11 +1,13 @@
 import { Box, Text } from '@sanity/ui'
 import { Tooltip } from '@sanity/ui/tooltip'
-import type { ComponentType } from 'react'
+import type { ComponentType, CSSProperties } from 'react'
 import { RelativeTime, TextWithTone } from 'sanity'
+
+import { STATUS_ICON_STYLE, STATUS_ICON_WRAPPER_STYLE } from './statusIconStyle'
 
 type VersionStatusProps = {
   updatedAt: string | null | undefined
-  icon: ComponentType
+  icon: ComponentType<{ style?: CSSProperties }>
   tone: 'caution' | 'positive'
   label: string
   missingLabel: string
@@ -31,8 +33,14 @@ export function VersionStatus(props: VersionStatusProps) {
         </Box>
       }
     >
-      <TextWithTone tone={tone} dimmed={!updatedAt} muted={!updatedAt} size={1}>
-        <Icon />
+      <TextWithTone
+        tone={tone}
+        dimmed={!updatedAt}
+        muted={!updatedAt}
+        size={1}
+        style={STATUS_ICON_WRAPPER_STYLE}
+      >
+        <Icon style={STATUS_ICON_STYLE} />
       </TextWithTone>
     </Tooltip>
   )

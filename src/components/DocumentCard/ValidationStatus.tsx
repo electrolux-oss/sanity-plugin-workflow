@@ -5,6 +5,8 @@ import { Tooltip } from '@sanity/ui/tooltip'
 import { TextWithTone } from 'sanity'
 import type { ValidationMarker } from 'sanity'
 
+import { STATUS_ICON_STYLE, STATUS_ICON_WRAPPER_STYLE } from './statusIconStyle'
+
 type ValidationStatusProps = {
   validation: ValidationMarker[]
 }
@@ -31,8 +33,16 @@ export function ValidationStatus(props: ValidationStatusProps) {
         </Box>
       }
     >
-      <TextWithTone tone={hasError ? `critical` : `caution`} size={1}>
-        {hasError ? <ErrorOutlineIcon /> : <WarningOutlineIcon />}
+      <TextWithTone
+        tone={hasError ? `critical` : `caution`}
+        size={1}
+        style={STATUS_ICON_WRAPPER_STYLE}
+      >
+        {hasError ? (
+          <ErrorOutlineIcon style={STATUS_ICON_STYLE} />
+        ) : (
+          <WarningOutlineIcon style={STATUS_ICON_STYLE} />
+        )}
       </TextWithTone>
     </Tooltip>
   )
